@@ -24,13 +24,13 @@ services:
         condition: service_healthy
 
   # Client container
-#    client:
-#      build:
-#        context: ./client
-#        dockerfile: Dockerfile-client
-#      container_name: client-container
-#      ports:
-#        - "${CLIENT_PORT}:3002"
+  client:
+    build:
+      context: ./client
+      dockerfile: Dockerfile-client
+    container_name: printer-client-container
+    ports:
+      - "${CLIENT_PORT}:80"
 
   # Postgres container
   postgres:
