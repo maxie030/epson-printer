@@ -5,6 +5,7 @@ import PrinterForm from "../components/form/PrinterForm"
 import PrinterInput from "../components/input/PrinterInput"
 import styles from './Home.module.css'
 import { PrinterService } from "../../services/PrinterService"
+import ThemeToggle from "../components/Toggle/ThemeToggle"
 
 const MAX_LENGTH: number = 1024;
 
@@ -22,8 +23,9 @@ const Home = () => {
 
     return (
         <div className={styles.container}>
+            <ThemeToggle />
             <div className={styles.innerContainer}>
-                <h1 className={styles.h1}>Print something</h1>
+                <h1 className={styles.h1}>Send a message</h1>
                 <PrinterForm onSubmit={handleSubmit}>
                     <PrinterInput 
                         name="message" 

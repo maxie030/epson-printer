@@ -2,21 +2,32 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    width: 400px;
-    height: 300px;
 }
 
 .textarea {
-    /* Calcuate witdh of the receipt paper */
+    /* Calculate width of the receipt paper (80mm at 3.78px/mm) */
     width: calc(3.78 * 80px);
     height: 150px;
     padding: 8px;
-    border: grey solid 1px;
-    border-radius: 4px;
+
+    font-family: var(--mono);
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--ink);
+
+    background: var(--field);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
     resize: none;
+
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
-:focus-visible {
-    outline: none;
+.textarea::placeholder {
+    color: var(--ink-faint);
+}
+
+.textarea:focus {
+    border-color: var(--ink-soft);
+    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.05);
 }
