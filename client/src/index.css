@@ -1,0 +1,98 @@
+:root {
+    /* light theme (default) */
+    --paper: #fdfdfb;
+    --ink: #1a1a1a;
+    --ink-soft: #6b6b6b;
+    --ink-faint: #a8a8a8;
+    --surface: #f4f4f2;
+    --line: #e3e3df;
+    --accent: #1a1a1a;
+    --accent-text: #fdfdfb;
+    --danger: #c0392b;
+    --shadow: rgba(0, 0, 0, 0.06);
+    --field: #ffffff;
+    --radius: 4px;
+
+    --mono: ui-monospace, 'SF Mono', 'Cascadia Code', Consolas, monospace;
+    --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* dark theme — applied when system prefers dark AND user hasn't forced light */
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme='light']) {
+        --paper: #1e1e20;
+        --ink: #e8e8e6;
+        --ink-soft: #9a9a98;
+        --ink-faint: #5e5e5c;
+        --surface: #141416;
+        --line: #34343a;
+        --accent: #e8e8e6;
+        --accent-text: #1a1a1a;
+        --danger: #ff6b5b;
+        --shadow: rgba(0, 0, 0, 0.4);
+        --field: #252528;
+    }
+}
+
+/* dark theme — applied when user explicitly forces it */
+:root[data-theme='dark'] {
+    --paper: #1e1e20;
+    --ink: #e8e8e6;
+    --ink-soft: #9a9a98;
+    --ink-faint: #5e5e5c;
+    --surface: #141416;
+    --line: #34343a;
+    --accent: #e8e8e6;
+    --accent-text: #1a1a1a;
+    --danger: #ff6b5b;
+    --shadow: rgba(0, 0, 0, 0.4);
+    --field: #252528;
+}
+
+:root {
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--ink);
+    background: var(--surface);
+    color-scheme: light dark;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+}
+
+body {
+    background: var(--surface);
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+#root {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+:focus-visible {
+    outline: none;
+}
+
+button {
+    font-family: inherit;
+}
+
+@media (max-height: 500px) {
+    #root {
+        align-items: flex-start;
+    }
+}
