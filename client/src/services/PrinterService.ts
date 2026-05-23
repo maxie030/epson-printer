@@ -6,7 +6,7 @@ export interface PrinterRequest {
 
 export class PrinterService {
     private readonly baseUrl: string = AppConfig.API_BASE_URL;
-    private readonly endPoint: string = '/api/print';
+    private readonly endPoint: string = '/api/printer';
 
     async print(request: PrinterRequest): Promise<void> {
         const response = await fetch(`${this.baseUrl}${this.endPoint}`, {
