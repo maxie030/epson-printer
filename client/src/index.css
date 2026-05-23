@@ -90,3 +90,9 @@ body {
 button {
     font-family: inherit;
 }
+
+@media (max-height: 500px) {
+    #root {
+        align-items: flex-start;
+    }
+}

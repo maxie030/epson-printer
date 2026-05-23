@@ -1,4 +1,3 @@
-import App from '../App';
 import { AppConfig } from '../config/AppConfig'; 
 
 export interface PrinterRequest {
