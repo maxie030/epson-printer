@@ -15,6 +15,10 @@ services:
       POSTGRES_DB: ${POSTGRES_DB}
       POSTGRES_PORT: ${POSTGRES_PORT}
 
+      #epson printer
+      EPSON_IP: ${EPSON_IP}
+      EPSON_PORT: ${EPSON_PORT}
+
     depends_on:
       postgres:
         condition: service_healthy
