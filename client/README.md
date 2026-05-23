@@ -1,0 +1,1 @@
+This is a frontend for printing messages on a receipt printer
