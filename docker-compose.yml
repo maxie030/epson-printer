@@ -1,0 +1,51 @@
+services:
+  # Server container
+  server:
+    build:
+      context: ./server
+      dockerfile: Dockerfile-server
+      target: server
+    container_name: printer-server-container
+    ports:
+      - "${SERVER_PORT}:8080"
+    environment:
+      # postgres
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_PORT: ${POSTGRES_PORT}
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  # Client container
+#    client:
+#      build:
+#        context: ./client
+#        dockerfile: Dockerfile-client
+#      container_name: client-container
+#      ports:
+#        - "${CLIENT_PORT}:3002"
+
+  # Postgres container
+  postgres:
+    image: postgres:latest
+    container_name: printer-db
+    ports:
+      - "${POSTGRES_PORT}:5432"
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    #    user: ${POSTGRES_ID}:${POSTGRES_ID} # Run as the non-root user
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U ${POSTGRES_USER}" ]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  postgres-data:

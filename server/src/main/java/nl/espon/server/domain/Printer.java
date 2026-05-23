@@ -20,8 +20,11 @@ public class Printer {
             final OutputStream out = this.socket.getOutputStream();
 
             out.write(INITIALIZE);
+
             out.write(message.getBytes());
+
             out.write(FEED);
+
             out.write(CUT);
 
         } catch (IOException ex) {
