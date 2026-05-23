@@ -2,6 +2,7 @@ package nl.espon.server.application;
 
 import jakarta.transaction.Transactional;
 import nl.espon.server.data.EpsonLogRepository;
+import nl.espon.server.domain.EpsonLog;
 import nl.espon.server.presentation.dto.PrintRequest;
 import org.springframework.stereotype.Service;
 
@@ -18,5 +19,9 @@ public class EpsonLogService {
 
     public void print(PrintRequest printRequest) {
         printerService.print(printRequest.message());
+
+        EpsonLog epsonLog = new EpsonLog(printRequest.message());
+
+        this.epsonLogRepository.save(epsonLog);
     }
 }
