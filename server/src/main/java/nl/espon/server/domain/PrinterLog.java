@@ -5,19 +5,22 @@ import jakarta.persistence.*;
 import java.time.Instant;
 
 @Entity
-public class EpsonLog {
+public class PrinterLog {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
     @Column(nullable = false)
     private String message;
+    @Column(updatable = false)
+    private String ipAddress;
     @Column(nullable = false, updatable = false)
     private Instant timestamp;
 
-    protected EpsonLog() {}
+    protected PrinterLog() {}
 
-    public EpsonLog(String message) {
+    public PrinterLog(String message,  String ipAddress) {
         this.message = message;
+        this.ipAddress = ipAddress;
         this.timestamp = Instant.now();
     }
 
@@ -31,5 +34,9 @@ public class EpsonLog {
 
     public Instant getTimestamp() {
         return timestamp;
+    }
+
+    public String getIpAddress() {
+        return ipAddress;
     }
 }
