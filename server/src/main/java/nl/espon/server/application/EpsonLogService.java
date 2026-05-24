@@ -18,7 +18,7 @@ public class EpsonLogService {
     }
 
     public void print(PrintRequest printRequest) {
-        printerService.print(printRequest.message());
+        this.printerService.print(printRequest.message());
 
         EpsonLog epsonLog = new EpsonLog(printRequest.message());
 

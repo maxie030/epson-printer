@@ -1,34 +1,40 @@
 package nl.espon.server.domain;
 
+import nl.espon.server.exception.exception.PrinterUnavailableException;
+
 import java.io.IOException;
 import java.io.OutputStream;
 import java.net.Socket;
+import java.nio.charset.Charset;
 
 public class Printer {
-    private final static byte[] INITIALIZE = new byte[]{0x1B, 0x40};
-    private final static byte[] FEED = new byte[]{0x0A, 0x0A, 0x0A, 0x0A, 0x0A,  0x0A, 0x0A, 0x0A, 0x0A};
-    private final static byte[] CUT = new byte[]{0x1D, 0x56, 0x00};
+    private static final byte[] INITIALIZE = new byte[]{0x1B, 0x40};
+    private static final byte[] FEED = new byte[]{0x1B, 0x64, 0x07};
+    private static final byte[] CUT = new byte[]{0x1D, 0x56, 0x00};
+    private static final Charset CHARSET = Charset.forName("CP850");
 
-    private final Socket socket;
+    private final String ip;
+    private final int port;
 
-    public Printer(String ip, int port) throws IOException {
-        this.socket = new Socket(ip, port);
+    public Printer(String ip, int port) {
+        this.ip = ip;
+        this.port = port;
     }
 
-    public void print(String message) {
-        try {
-            final OutputStream out = this.socket.getOutputStream();
+    public void print(String message) throws PrinterUnavailableException {
+        try (Socket socket = new Socket(ip, port)){
+            final OutputStream out = socket.getOutputStream();
 
             out.write(INITIALIZE);
 
-            out.write(message.getBytes());
+            out.write(message.getBytes(CHARSET));
 
             out.write(FEED);
 
             out.write(CUT);
 
         } catch (IOException ex) {
-            ex.printStackTrace();
+            throw new PrinterUnavailableException("Printer unavailable");
         }
     }
 }
