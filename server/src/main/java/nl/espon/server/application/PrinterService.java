@@ -16,6 +16,7 @@ public class PrinterService {
 
     public void print(PrintRequest printRequest, String ipAddress) {
         this.printer.print(printRequest.message());
+//        this.printer.printQrCode(printRequest.message());
 
         this.printerLogService.logMessage(printRequest.message(), ipAddress);
     }
